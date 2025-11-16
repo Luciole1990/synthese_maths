@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercice de Synthèse - Mathématiques CAP AEPE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .contexte-section {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .contexte-section h2 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .contexte-section p {
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .info-box {
+            background: white;
+            color: #333;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .info-box ul {
+            margin-left: 20px;
+        }
+
+        .info-box li {
+            margin: 5px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+        }
+
+        table th {
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+            color: white;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        table td {
+            border: 2px solid #dee2e6;
+            padding: 12px;
+            text-align: center;
+        }
+
+        table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        table td:first-child {
+            background: #e7f3ff;
+            font-weight: bold;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 25px;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .partie-1 { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        .partie-2 { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+        .partie-3 { background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); }
+        .partie-4 { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #333 !important; }
+
+        .question-card {
+            background: #f8f9fa;
+            border-left: 5px solid;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .question-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .card-partie-1 { border-color: #43e97b; }
+        .card-partie-2 { border-color: #fa709a; }
+        .card-partie-3 { border-color: #30cfd0; }
+        .card-partie-4 { border-color: #a8edea; }
+
+        .question-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        .question-text {
+            font-size: 1.1em;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .sub-question {
+            margin-left: 30px;
+            margin-top: 10px;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .answer-section {
+            margin-top: 15px;
+        }
+
+        .answer-label {
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1em;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .answer-box {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: border-color 0.3s;
+        }
+
+        .answer-box:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .competence-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin: 5px 5px 5px 0;
+            font-weight: bold;
+        }
+
+        .badge-addition { background: #43e97b; color: white; }
+        .badge-soustraction { background: #fa709a; color: white; }
+        .badge-multiplication { background: #30cfd0; color: white; }
+        .badge-division { background: #a8edea; color: #333; }
+        .badge-pourcentage { background: #fee140; color: #333; }
+        .badge-tableau { background: #667eea; color: white; }
+
+        .icon {
+            font-size: 1.3em;
+            margin-right: 8px;
+        }
+
+        footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-style: italic;
+        }
+
+        .btn-termine {
+            margin-top: 20px;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            margin-left: 10px;
+        }
+
+        .btn-termine:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-pdf {
+            margin-top: 20px;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(240, 147, 251, 0.4);
+        }
+
+        .btn-pdf:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(240, 147, 251, 0.6);
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .question-card {
+                page-break-inside: avoid;
+            }
+            .btn-termine, .btn-pdf {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Exercice de Synthèse</h1>
+            <p>Mathématiques en contexte professionnel - CAP AEPE</p>
+        </header>
+
+        <div class="content">
+            <!-- CONTEXTE -->
+            <div class="contexte-section">
+                <h2>📋 Mise en situation professionnelle</h2>
+                <p><strong>Tu travailles dans une crèche "Les Petits Lutins" qui accueille 45 enfants répartis en trois groupes d'âge.</strong></p>
+                <p>La directrice te confie plusieurs missions pour préparer une semaine d'activités et gérer le budget du mois prochain.</p>
+                
+                <div class="info-box">
+                    <h3>🏫 Informations sur la structure :</h3>
+                    <ul>
+                        <li><strong>Groupe "Bébés"</strong> (18 mois - 2 ans) : 12 enfants</li>
+                        <li><strong>Groupe "Moyens"</strong> (2-3 ans) : 18 enfants</li>
+                        <li><strong>Groupe "Grands"</strong> (3-4 ans) : 15 enfants</li>
+                        <li><strong>Budget mensuel :</strong> 800 €</li>
+                        <li><strong>Stock actuel de couches :</strong> 250 couches</li>
+                        <li><strong>Période :</strong> Semaine du 2 au 6 décembre 2024</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <h3>📊 Emploi du temps hebdomadaire :</h3>
+                    <table>
+                        <tr>
+                            <th>Jour</th>
+                            <th>Lundi</th>
+                            <th>Mardi</th>
+                            <th>Mercredi</th>
+                            <th>Jeudi</th>
+                            <th>Vendredi</th>
+                        </tr>
+                        <tr>
+                            <td>9h-10h</td>
+                            <td>Accueil</td>
+                            <td>Accueil</td>
+                            <td>Accueil</td>
+                            <td>Accueil</td>
+                            <td>Accueil</td>
+                        </tr>
+                        <tr>
+                            <td>10h-11h</td>
+                            <td>Motricité</td>
+                            <td>Peinture</td>
+                            <td>Musique</td>
+                            <td>Lecture</td>
+                            <td>Jeux libres</td>
+                        </tr>
+                        <tr>
+                            <td>11h-12h</td>
+                            <td>Repas</td>
+                            <td>Repas</td>
+                            <td>Repas</td>
+                            <td>Repas</td>
+                            <td>Repas</td>
+                        </tr>
+                        <tr>
+                            <td>14h-15h</td>
+                            <td>Sieste</td>
+                            <td>Sieste</td>
+                            <td>Sortie</td>
+                            <td>Sieste</td>
+                            <td>Cuisine</td>
+                        </tr>
+                        <tr>
+                            <td>15h-16h</td>
+                            <td>Goûter</td>
+                            <td>Goûter</td>
+                            <td>Goûter</td>
+                            <td>Goûter</td>
+                            <td>Goûter</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- PARTIE 1 : GESTION DES EFFECTIFS ET PLANNING -->
+            <div class="section">
+                <div class="section-title partie-1">
+                    <span class="icon">👥</span>Partie 1 : Gestion des effectifs et planning
+                </div>
+
+                <div class="question-card card-partie-1">
+                    <div class="question-text">
+                        <span class="question-number">1</span>
+                        Lundi matin, 3 enfants du groupe "Bébés" sont absents, 2 enfants du groupe "Moyens" sont absents et 4 enfants du groupe "Grands" sont absents. Combien d'enfants sont présents ce jour-là ?
+                        <div style="margin-top: 10px;">
+                            <span class="competence-badge badge-addition">Addition</span>
+                            <span class="competence-badge badge-soustraction">Soustraction</span>
+                        </div>
+                    </div>
+                    <div class="answer-section">
+                        <label class="answer-label">Mon raisonnement :</label>
+                        <textarea placeholder="Explique ta démarche ici..."></textarea>
+                        <input type="text" class="answer-box" placeholder="Réponse finale">
+                    </div>
+                </div>
+
+                <div class="question-card card-partie-1">
+                    <div class="question-text">
+                        <span class="question-number">2</span>
+                        En observant l'emploi du temps, réponds aux questions suivantes :
+                    </div>
+                    <div class="sub-question">a) Quel jour et à quelle heure a lieu l'activité "Cuisine" ?</div>
+                    <div class="answer-section">
+                        <input type="text" class="answer-box" placeholder="Réponse">
+                    </div>
+                    <div class="sub-question">b) Combien de fois dans la semaine les enfants font-ils la sieste ?</div>
+                    <div class="answer-section">
+                        <input type="text" class="answer-box" placeholder="Réponse">
+                    </div>
+                    <div class="sub-question">c) À quelle heure a lieu le goûter chaque jour ?</div>
+                    <div class="answer-section">
+                        <input type="text" class="answer-box" placeholder="Réponse">
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <span class="competence-badge badge-tableau">Tableaux</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PARTIE 2 : GESTION DU MATÉRIEL ET DES STOCKS -->
+            <div class="section">
+                <div class="section-title partie-2">
+                    <span class="icon">📦</span>Partie 2 : Gestion du matériel et des stocks
+                </div>
+
+                <div class="question-card card-partie-2">
+                    <div class="question-text">
+                        <span class="question-number">3</span>
+                        Pour l'activité peinture du mardi, tu dois préparer 6 pots de peinture par table. Il y a 4 tables. Combien de pots de peinture dois-tu préparer au total ?
+                        <div style="margin-top: 10px;">
+                            <span class="competence-badge badge-multiplication">Multiplication</span>
+                        </div>
+                    </div>
+                    <div class="answer-section">
+                        <label class="answer-label">Mon raisonnement :</label>
+                        <textarea placeholder="Explique ta démarche ici..."></textarea>
+                        <input type="text" class="answer-box" placeholder="Réponse finale">
+                    </div>
+                </div>
+
+                <div class="question-card card-partie-2">
+                    <div class="question-text">
+                        <span class="question-number">4</span>
+                        Tu as 72 feuilles de papier canson à répartir équitablement entre les 3 groupes d'enfants. Combien de feuilles chaque groupe recevra-t-il ?
+                        <div style="margin-top: 10px;">
+                            <span class="competence-badge badge-division">Division</span>
+                        </div>
+                    </div>
+                    <div class="answer-section">
+                        <label class="answer-label">Mon raisonnement :</label>
+                        <textarea placeholder="Explique ta démarche ici..."></textarea>
+                        <input type="text" class="answer-box" placeholder="Réponse finale">
+                    </div>
+                </div>
+
+                <div class="question-card card-partie-2">
+                    <div class="question-text">
+                        <span class="question-number">5</span>
+                        La crèche consomme en moyenne 50 couches par jour. Au début de la semaine, il y a 250 couches en stock. Après 4 jours, combien de couches reste-t-il ?
+                        <div style="margin-top: 10px;">
+                            <span class="competence-badge badge-multiplication">Multiplication</span>
+                            <span class="competence-badge badge-soustraction">Soustraction</span>
+                        </div>
+                    </div>
+                    <div class="answer-section">
+                        <label class="answer-label">Mon raisonnement :</label>
+                        <textarea placeholder="Explique ta démarche ici..."></textarea>
+                        <input type="text" class="answer-box" placeholder="Réponse finale">
+                    </div>
+                </div>
+            </div>
+
+            <!-- PARTIE 3 : GESTION DU BUDGET -->
+            <div class="section">
+                <div class="section-title partie-3">
+                    <span class="icon">💰</span>Partie 3 : Gestion du budget
+                </div>
+
+                <div class="question-card card-partie-3">
+                    <div class="question-text">
+                        <span class="question-number">6</span>
+                        Le budget mensuel de la crèche est de 800 €. Voici les dépenses prévues pour le mois :
+                        <ul style="margin-top: 10px; margin-left: 30px;">
+                            <li>Alimentation : 320 €</li>
+                            <li>Matériel d'activités : 185 €</li>
+                            <li>Produits d'hygiène : 140 €</li>
+                            <li>Jeux et jouets : 95 €</li>
+                        </ul>
+                        Combien reste-t-il dans le budget après toutes ces dépenses ?
+                        <div style="margin-top: 10px;">
+                            <span class="competence-badge badge-addition">Addition</span>
+                            <span class="competence-badge badge-soustraction">Soustraction</span>
+                        </div>
+                    </div>
+                    <div class="answer-section">
+                        <label class="answer-label">Mon raisonnement :</label>
+                        <textarea placeholder="Explique ta démarche ici..."></textarea>
+                        <input type="text" class="answer-box" placeholder="Réponse finale">
+                    </div>
+                </div>
+
+                <div class="question-card card-partie-3">
+                    <div class="question-text">
+                        <span class="question-number">7</span>
+                        La directrice te demande de calculer quel pourcentage du budget est consacré à l'alimentation. (Budget total = 800 €, Alimentation = 320 €)
+                        <div style="margin-top: 10px;">
+                            <span class="competence-badge badge-pourcentage">Pourcentages</span>
+                            <span class="competence-badge badge-division">Division</span>
+                        </div>
+                    </div>
+                    <div class="answer-section">
+                        <label class="answer-label">Mon raisonnement :</label>
+                        <textarea placeholder="Explique ta démarche ici..."></textarea>
+                        <input type="text" class="answer-box" placeholder="Réponse finale">
+                    </div>
+                </div>
+
+                <div class="question-card card-partie-3">
+                    <div class="question-text">
+                        <span class="question-number">8</span>
+                        Le prix des couches a augmenté de 15 %. Une boîte coûtait 28 €. Quel est le nouveau prix ?
+                        <div style="margin-top: 10px;">
+                            <span class="competence-badge badge-pourcentage">Pourcentages</span>
+                            <span class="competence-badge badge-multiplication">Multiplication</span>
+                            <span class="competence-badge badge-addition">Addition</span>
+                        </div>
+                    </div>
+                    <div class="answer-section">
+                        <label class="answer-label">Mon raisonnement :</label>
+                        <textarea placeholder="Explique ta démarche ici..."></textarea>
+                        <input type="text" class="answer-box" placeholder="Réponse finale">
+                    </div>
+                </div>
+            </div>
+
+            <!-- PARTIE 4 : PRÉPARATION DES REPAS ET GOÛTERS -->
+            <div class="section">
+                <div class="section-title partie-4">
+                    <span class="icon">🍽️</span>Partie 4 : Préparation des repas et goûters
+                </div>
+
+                <div class="question-card card-partie-4">
+                    <div class="question-text">
+                        <span class="question-number">9</span>
+                        Pour le goûter, chaque enfant mange 2 biscuits et boit 1 verre de jus de fruits. Sachant qu'il y a 36 enfants présents aujourd'hui, combien de biscuits et de verres de jus dois-tu prévoir ?
+                        <div style="margin-top: 10px;">
+                            <span class="competence-badge badge-multiplication">Multiplication</span>
+                        </div>
+                    </div>
+                    <div class="answer-section">
+                        <label class="answer-label">Mon raisonnement :</label>
+                        <textarea placeholder="Explique ta démarche ici..."></textarea>
+                        <input type="text" class="answer-box" placeholder="Réponse finale">
+                    </div>
+                </div>
+
+                <div class="question-card card-partie-4">
+                    <div class="question-text">
+                        <span class="question-number">10</span>
+                        Voici le tableau de consommation des compotes cette semaine :
+                    </div>
+                    <div class="info-box">
+                        <table>
+                            <tr>
+                                <th>Groupe / Jour</th>
+                                <th>Lundi</th>
+                                <th>Mardi</th>
+                                <th>Mercredi</th>
+                                <th>Jeudi</th>
+                                <th>Vendredi</th>
+                            </tr>
+                            <tr>
+                                <td>Bébés</td>
+                                <td>10</td>
+                                <td>11</td>
+                                <td>9</td>
+                                <td>12</td>
+                                <td>10</td>
+                            </tr>
+                            <tr>
+                                <td>Moyens</td>
+                                <td>15</td>
+                                <td>16</td>
+                                <td>14</td>
+                                <td>17</td>
+                                <td>15</td>
+                            </tr>
+                            <tr>
+                                <td>Grands</td>
+                                <td>12</td>
+                                <td>13</td>
+                                <td>11</td>
+                                <td>14</td>
+                                <td>13</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="sub-question">a) Combien de compotes le groupe "Moyens" a-t-il consommé en tout cette semaine ?</div>
+                    <div class="answer-section">
+                        <label class="answer-label">Mon raisonnement :</label>
+                        <textarea placeholder="Explique ta démarche ici..."></textarea>
+                        <input type="text" class="answer-box" placeholder="Réponse finale">
+                    </div>
+                    <div class="sub-question">b) Quel jour a-t-on consommé le plus de compotes au total (tous groupes confondus) ?</div>
+                    <div class="answer-section">
+                        <label class="answer-label">Mon raisonnement :</label>
+                        <textarea placeholder="Explique ta démarche ici..."></textarea>
+                        <input type="text" class="answer-box" placeholder="Réponse finale">
+                    </div>
+                    <div class="sub-question">c) Combien de compotes ont été consommées en tout sur la semaine ?</div>
+                    <div class="answer-section">
+                        <label class="answer-label">Mon raisonnement :</label>
+                        <textarea placeholder="Explique ta démarche ici..."></textarea>
+                        <input type="text" class="answer-box" placeholder="Réponse finale">
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <span class="competence-badge badge-tableau">Tableaux</span>
+                        <span class="competence-badge badge-addition">Addition</span>
+                    </div>
+                </div>
+
+                <div class="question-card card-partie-4">
+                    <div class="question-text">
+                        <span class="question-number">11</span>
+                        Une boîte de compotes contient 24 pots et coûte 12 €. Sachant que la crèche a besoin de 192 compotes pour le mois, combien de boîtes doit-elle commander ? Quel sera le coût total ?
+                        <div style="margin-top: 10px;">
+                            <span class="competence-badge badge-division">Division</span>
+                            <span class="competence-badge badge-multiplication">Multiplication</span>
+                        </div>
+                    </div>
+                    <div class="answer-section">
+                        <label class="answer-label">Mon raisonnement :</label>
+                        <textarea placeholder="Explique ta démarche ici..."></textarea>
+                        <input type="text" class="answer-box" placeholder="Réponse finale">
+                    </div>
+                </div>
+            </div>
+
+            <!-- BONUS : QUESTION DE SYNTHÈSE -->
+            <div class="section">
+                <div class="section-title" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <span class="icon">🎯</span>Question de synthèse (BONUS)
+                </div>
+
+                <div class="question-card" style="border-color: #667eea;">
+                    <div class="question-text">
+                        <span class="question-number">12</span>
+                        <strong>Situation complexe :</strong> La directrice souhaite savoir si le budget restant après les dépenses (question 6) est suffisant pour acheter :
+                        <ul style="margin-top: 10px; margin-left: 30px;">
+                            <li>3 paquets de lingettes à 8,50 € chacun</li>
+                            <li>2 boîtes de compotes à 12 € chacune (question 11)</li>
+                            <li>1 lot de feutres à 15 €</li>
+                        </ul>
+                        Si oui, combien restera-t-il ? Si non, combien manque-t-il ?
+                        <div style="margin-top: 10px;">
+                            <span class="competence-badge badge-multiplication">Multiplication</span>
+                            <span class="competence-badge badge-addition">Addition</span>
+                            <span class="competence-badge badge-soustraction">Soustraction</span>
+                        </div>
+                    </div>
+                    <div class="answer-section">
+                        <label class="answer-label">Mon raisonnement détaillé :</label>
+                        <textarea placeholder="Explique toutes les étapes de ta démarche..."></textarea>
+                        <input type="text" class="answer-box" placeholder="Réponse finale">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>💡 Prends ton temps pour répondre à toutes les questions. C'est un exercice complet !</p>
+            <p>Bon courage ! 🌟</p>
+            <button onclick="window.print()" class="btn-pdf">📄 Télécharger en PDF</button>
+            <button onclick="window.location.href='https://luciole1990.github.io/synthese_maths_correction'" class="btn-termine">Voir la correction ✓</button>
+        </footer>
+    </div>
+</body>
+</html>
